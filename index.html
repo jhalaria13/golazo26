@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Golazo 26 — World Cup 2026 Scores & Penalty Shootout</title>
+<meta name="description" content="Live 2026 FIFA World Cup scores, full match schedule, and a penalty shootout game. No ads, no login, just football.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-ball">⚽</span>
+    <div>
+      <h1>GOLAZO<span class="brand-26">26</span></h1>
+      <p class="tagline">World Cup 2026 · Live Scores · Penalty Shootout</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="matches" role="tab" aria-selected="true">📅 Matches</button>
+    <button class="tab" data-tab="game" role="tab" aria-selected="false">🥅 Shootout</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= MATCH CENTER ================= -->
+  <section id="panel-matches" class="panel active">
+    <div class="stage-chips" id="stageChips"></div>
+    <div class="date-strip-wrap">
+      <button class="date-arrow" id="datePrev" aria-label="Previous day">‹</button>
+      <div class="date-strip" id="dateStrip"></div>
+      <button class="date-arrow" id="dateNext" aria-label="Next day">›</button>
+    </div>
+    <div class="refresh-row">
+      <span id="refreshStatus" class="refresh-status"></span>
+      <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
+    </div>
+    <div id="matchList" class="match-list">
+      <div class="loading">Loading matches…</div>
+    </div>
+    <p class="data-credit">Times shown in your local timezone. Live data via ESPN public API.</p>
+  </section>
+
+  <!-- ================= PENALTY SHOOTOUT ================= -->
+  <section id="panel-game" class="panel">
+    <div id="teamSelect" class="team-select">
+      <h2>Pick your nation</h2>
+      <p class="ts-sub">Best-of-5 penalty shootout. You shoot <em>and</em> you save.</p>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+    <div id="gameWrap" class="game-wrap" hidden>
+      <div class="scoreboard">
+        <div class="sb-team" id="sbYou"></div>
+        <div class="sb-mid">
+          <div class="sb-score" id="sbScore">0 – 0</div>
+          <div class="sb-pens" id="sbPens"></div>
+        </div>
+        <div class="sb-team" id="sbCpu"></div>
+      </div>
+      <div class="game-msg" id="gameMsg">Click in the goal to shoot!</div>
+      <canvas id="pitch" width="900" height="560"></canvas>
+      <div class="game-actions">
+        <button id="restartBtn" class="refresh-btn">↺ New shootout</button>
+        <button id="changeTeamBtn" class="refresh-btn">⚑ Change team</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Golazo26 — an unofficial fan project. Not affiliated with FIFA.</span>
+</footer>
+
+<script src="app.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
